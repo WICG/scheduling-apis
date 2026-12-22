@@ -331,12 +331,13 @@ A <dfn>task handle</dfn> is a [=struct=] with the following [=struct/items=]:
   1. Set |state|'s [=scheduling state/abort source=] to |signal|.
   1. If |options|["{{SchedulerPostTaskOptions/priority}}"] [=map/exists=], then set |state|'s
      [=scheduling state/priority source=] to the result of [=creating a fixed priority unabortable
-     task signal=] given |options|["{{SchedulerPostTaskOptions/priority}}"].
+     task signal=] given |options|["{{SchedulerPostTaskOptions/priority}}"] and
+     |scheduler|'s [=relevant realm=].
   1. Otherwise if |signal| is not null and [=implements=] the {{TaskSignal}} interface, then set
      |state|'s [=scheduling state/priority source=] to |signal|.
   1. If |state|'s [=scheduling state/priority source=] is null, then set |state|'s
      [=scheduling state/priority source=] to the result of [=creating a fixed priority unabortable
-     task signal=] given "{{TaskPriority/user-visible}}".
+     task signal=] given "{{TaskPriority/user-visible}}" and |scheduler|'s [=relevant realm=].
   1. Let |handle| be the result of [=creating a task handle=] given |result| and |signal|.
   1. If |signal| is not null, then [=AbortSignal/add=] |handle|'s [=task handle/abort steps=] to
      |signal|.
@@ -377,7 +378,8 @@ Issue: [=Run steps after a timeout=] doesn't necessarily account for suspension;
   1. Let |prioritySource| be |inheritedState|'s [=scheduling state/priority source=] if
      |inheritedState| is not null, or otherwise null.
   1. If |prioritySource| is null, then set |prioritySource| to the result of [=creating a fixed
-     priority unabortable task signal=] given "{{TaskPriority/user-visible}}".
+     priority unabortable task signal=] given "{{TaskPriority/user-visible}}" and |scheduler|'s
+     [=relevant realm=].
   1. Let |handle| be the result of [=creating a task handle=] given |result| and |abortSource|.
   1. If |abortSource| is not null, then [=AbortSignal/add=] |handle|'s [=task handle/abort steps=] to
      |abortSource|.
