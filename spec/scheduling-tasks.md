@@ -230,13 +230,16 @@ A <dfn>task handle</dfn> is a [=struct=] with the following [=struct/items=]:
   1. Set |handle|'s [=task handle/queue=] to null.
   1. Set |handle|'s [=task handle/abort steps=] to the following steps:
     1. [=Reject=] |result| with |signal|'s [=AbortSignal/abort reason=].
+    1. Let |task| be |handle|'s [=task handle/task=].
     1. If |task| is not null, then
+      1. Let |queue| be |handle|'s [=task handle/queue=].
       1. [=scheduler task queue/Remove=] |task| from |queue|.
       1. If |queue| is [=scheduler task queue/empty=], then run |queue|'s [=scheduler task
          queue/removal steps=].
   1. Set |handle|'s [=task handle/task complete steps=] to the following steps:
     1. If |signal| is not null, then [=AbortSignal/remove=] |handle|'s [=task handle/abort steps=]
        from |signal|.
+    1. Let |queue| be |handle|'s [=task handle/queue=].
     1. If |queue| is [=scheduler task queue/empty=], then run |queue|'s [=scheduler task
        queue/removal steps=].
   1. Return |handle|.
