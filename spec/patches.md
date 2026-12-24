@@ -171,4 +171,5 @@ Add the following step before step 3.3:
 
 Add the following after step 3.3:
 
-  1. Set |event loop|'s [=event loop/current continuation state=] to null.
+  1. Let |eventLoop| be |scheduler|'s [=relevant agent=]'s [=agent/event loop=].
+  1. Set |eventLoop|'s [=event loop/current continuation state=] to null.
