@@ -471,8 +471,9 @@ Issue: [=Run steps after a timeout=] doesn't necessarily account for suspension;
   1. For each |scheduler| in |schedulers|, [=list/extend=] |queues| with the result of [=getting the
      runnable task queues=] for |scheduler|.
   1. If |queues| is [=list/empty=] return null.
-  1. [=set/Remove=] from |queues| any |queue| such that |queue|'s [=scheduler task queue/effective
-     priority=] is less than any other [=set/item=] of |queues|.
+  1. [=set/Remove=] from |queues| any |queue| whose [=scheduler task queue/effective priority=]
+     is less than the [=scheduler task queue/effective priority=] of some other [=scheduler task
+     queue=] in |queues|.
   1. Let |queue| be the [=scheduler task queue=] in |queues| whose [=scheduler task queue/first
      runnable task=] is the [=scheduler task/older than|oldest=].
      <br/><span class=note>Two tasks cannot have the same age since [=scheduler task/enqueue order=]
