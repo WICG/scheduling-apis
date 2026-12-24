@@ -49,6 +49,15 @@ Add the following algorithms:
 </div>
 
 <div algorithm>
+  To <dfn>copy the current continuation state</dfn> of an [=event loop=] |eventLoop|:
+
+  1. Let |state| be |eventLoop|'s [=event loop/current continuation state=].
+  1. If |state| is null, then return null.
+  1. Return a new [=continuation state=] whose [=continuation state/state map=] is a
+     [=map/clone=] of |state|'s [=continuation state/state map=].
+</div>
+
+<div algorithm>
   To <dfn>get the continuation state value</dfn> for |key| given an |eventLoop| (an [=event loop=]):
 
   1. Let |continuationState| be |eventLoop|'s [=event loop/current continuation state=].
@@ -110,9 +119,8 @@ algorithm to accept an optional boolean |ignoreContinuationState| (default false
 Change Step 5 to the following:
 
   1. Let |continuationState| be null.
-  1. If |ignoreContinuationState| is false and |eventLoop|'s
-     [=event loop/current continuation state=] is not null, then set |continuationState| to the
-     result of [=list/cloning=] |event loop|'s [=event loop/current continuation state=].
+  1. If |ignoreContinuationState| is false, then set |continuationState| to the result of
+     running [=copy the current continuation state=] with |eventLoop|.
   1. Set <var ignore=''>microtask</var>'s <a attribute for="task">steps</a> to the following:
     1. If |ignoreContinuationState| is false, then set |eventLoop|'s
        [=event loop/current continuation state=] to |continuationState|.
@@ -126,9 +134,8 @@ Add the following before step 5:
 
   1. Let |event loop| be <var ignore=''>incumbent settings<var>'s
      [=environment settings object/realm=]'s [=realm/agent=]'s [=agent/event loop=].
-  1. Let |state| be the result of [=list/cloning=] |event loop|'s
-     [=event loop/current continuation state=] if [=event loop/current continuation state=] is not
-     null, or otherwise null.
+  1. Let |state| be the result of running [=copy the current continuation state=] with
+     |event loop|.
 
 Modify step 5 to read:
 
