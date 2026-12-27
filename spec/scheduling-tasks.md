@@ -271,7 +271,7 @@ A <dfn>task handle</dfn> is a [=struct=] with the following [=struct/items=]:
 <div algorithm>
   To <dfn>queue a scheduler task</dfn> on a [=scheduler task queue=] |queue|, which performs a
   series of steps |steps|, given a numeric |enqueue order|, a [=task source=] |source|, and a
-  [=document=] |document|:
+  [=document=] or null |document|:
 
   1. Let |task| be a new [=scheduler task=].
   1. Set |task|'s [=scheduler task/enqueue order=] to |enqueue order|.
