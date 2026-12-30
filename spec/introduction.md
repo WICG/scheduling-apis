@@ -6,7 +6,7 @@
 
 Scheduling can be an important developer tool for improving website
 performance. Broadly speaking, there are two areas where scheduling can be
-impactful: user-percieved latency and responsiveness. Scheduling can improve
+impactful: user-perceived latency and responsiveness. Scheduling can improve
 user-perceived latency to the degree that lower priority work can be pushed off
 in favor of higher priority work that directly impacts quality of experience.
 For example, pushing off execution of certain 3P library scripts during page
