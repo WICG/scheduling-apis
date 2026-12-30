@@ -115,13 +115,13 @@ useful if dynamic prioritization is not needed.
 A {{TaskSignal}} object has an associated <dfn for=TaskSignal>priority</dfn> (a {{TaskPriority}}).
 
 A {{TaskSignal}} object has an associated <dfn for=TaskSignal>priority changing</dfn> (a
-[=boolean=]), which is intially set to false.
+[=boolean=]), which is initially set to false.
 
 A {{TaskSignal}} object has associated <dfn for=TaskSignal>priority change algorithms</dfn>,
 (a [=set=] of algorithms that are to be executed when its [=TaskSignal/priority changing=] value
 is true), which is initially empty.
 
-A {{TaskSignal}} object has an associated <dfn for=TaskSignal>source signal</dfn> (a weak refernece
+A {{TaskSignal}} object has an associated <dfn for=TaskSignal>source signal</dfn> (a weak reference
 to a {{TaskSignal}} that the object is dependent on for its [=TaskSignal/priority=]), which is
 initially null.
 
