@@ -121,7 +121,7 @@ A {{TaskSignal}} object has associated <dfn for=TaskSignal>priority change algor
 (a [=set=] of algorithms that are to be executed when its [=TaskSignal/priority changing=] value
 is true), which is initially empty.
 
-A {{TaskSignal}} object has an associated <dfn for=TaskSignal>source signal</dfn> (a weak refernece
+A {{TaskSignal}} object has an associated <dfn for=TaskSignal>source signal</dfn> (a weak reference
 to a {{TaskSignal}} that the object is dependent on for its [=TaskSignal/priority=]), which is
 initially null.
 
