@@ -6,7 +6,7 @@
 
 Scheduling can be an important developer tool for improving website
 performance. Broadly speaking, there are two areas where scheduling can be
-impactful: user-percieved latency and responsiveness. Scheduling can improve
+impactful: user-perceived latency and responsiveness. Scheduling can improve
 user-perceived latency to the degree that lower priority work can be pushed off
 in favor of higher priority work that directly impacts quality of experience.
 For example, pushing off execution of certain 3P library scripts during page
@@ -35,7 +35,7 @@ has no knowledge of userspace task priorities. The one exception is if the
 scheduler uses {{Window/requestIdleCallback()}} for some of its work, but this
 is limited to the lowest priority work. The same holds if there are *multiple*
 schedulers on the page, which is increasingly common. For example, an app might
-be built with a framework that has a schedueler (e.g. React), do some
+be built with a framework that has a scheduler (e.g. React), do some
 scheduling on its own, and even embed a feature that has a scheduler (e.g. an
 embedded map). The browser is the ideal coordination point since the browser
 has global information, and the event loop is responsible for running tasks.

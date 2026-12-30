@@ -22,11 +22,11 @@ compared to other tasks, but they are not necessarily render-blocking. Work that
 immediately without interruption should typically be done synchronously &mdash; but this can lead to
 poor responsiveness if the work takes too long. "{{TaskPriority/user-blocking}}" tasks, on the other
 hand, can be used to break up work and remain responsive to input and rendering, while
-increasing the liklihood that the work finishes as soon as possible.
+increasing the likelihood that the work finishes as soon as possible.
 
 <dfn enum-value for=TaskPriority>user-visible</dfn> is the second highest priority, and it is meant
 for tasks that will have useful side effects that are observable to the user, but either which are
-not immediately observable or which are not essential to user experience. Tasks with this prioriy
+not immediately observable or which are not essential to user experience. Tasks with this priority
 are less important or less urgent than "{{TaskPriority/user-blocking}}" tasks. This is the default
 priority.
 
@@ -132,7 +132,7 @@ explicit {{SchedulerPostTaskOptions/priority}} option or a {{SchedulerPostTaskOp
 option that is null or is an {{AbortSignal}} &mdash; are placed in these queues, based on
 {{TaskPriority}}, which is the key for the map.
 <br/><br/>
-An alternative, and logicially equivalent implementation, would be to maintain a single
+An alternative, and logically equivalent implementation, would be to maintain a single
 per-{{TaskPriority}} [=scheduler task queue=], and move tasks between [=scheduler task queues=] in
 response to a {{TaskSignal}}'s [=TaskSignal/priority=] changing, inserting based on [=scheduler
 task/enqueue order=]. This approach would simplify [=selecting the next scheduler task queue from
