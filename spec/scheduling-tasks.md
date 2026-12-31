@@ -73,15 +73,15 @@ the API into existing code that uses {{AbortSignal|AbortSignals}}.
     error during execution, the promise returned by {{Scheduler/postTask()}} will be rejected with
     that error.
 
-    <p>The task's {{TaskPriority|priority}} is determined by the combination of |option|'s
+    <p>The task's {{TaskPriority|priority}} is determined by the combination of |options|'s
     {{SchedulerPostTaskOptions/priority}} and {{SchedulerPostTaskOptions/signal}}:
 
     <ul>
-      <li><p>If |option|'s {{SchedulerPostTaskOptions/priority}} is specified, then that
+      <li><p>If |options|'s {{SchedulerPostTaskOptions/priority}} is specified, then that
       {{TaskPriority}} will be used to schedule the task, and the task's priority is immutable.
 
-      <li><p>Otherwise, if |option|'s {{SchedulerPostTaskOptions/signal}} is specified and is a
-      {{TaskSignal}} object, then the task's priority is determined by |option|'s
+      <li><p>Otherwise, if |options|'s {{SchedulerPostTaskOptions/signal}} is specified and is a
+      {{TaskSignal}} object, then the task's priority is determined by |options|'s
       {{SchedulerPostTaskOptions/signal}}'s [=TaskSignal/priority=]. In this case the task's
       priority is *dynamic*, and can be changed by calling
       {{TaskController/setPriority()|controller.setPriority()}} for the associated
@@ -90,11 +90,11 @@ the API into existing code that uses {{AbortSignal|AbortSignals}}.
       <li><p>Otherwise, the task's priority defaults to "{{TaskPriority/user-visible}}".
     </ul>
 
-    <p>If |option|'s {{SchedulerPostTaskOptions/signal}} is specified, then the
+    <p>If |options|'s {{SchedulerPostTaskOptions/signal}} is specified, then the
     {{SchedulerPostTaskOptions/signal}} is used by the {{Scheduler}} to determine if the task is
     aborted.
 
-    <p>If |option|'s {{SchedulerPostTaskOptions/delay}} is specified and greater than 0, then the
+    <p>If |options|'s {{SchedulerPostTaskOptions/delay}} is specified and greater than 0, then the
     execution of the task will be delayed for at least {{SchedulerPostTaskOptions/delay}}
     milliseconds.
   </dd>
@@ -105,7 +105,7 @@ the API into existing code that uses {{AbortSignal|AbortSignals}}.
     {{AbortSignal}}'s [=AbortSignal/abort reason=], if the continuation is aborted.
 
     <p>The priority of the continuation and the signal used to abort it are inherited from
-    the originating task. If the originating task was scheduled with via {{Scheduler/postTask()}}
+    the originating task. If the originating task was scheduled via {{Scheduler/postTask()}}
     with an {{AbortSignal}}, then that signal is used to determine if the continuation is aborted.
     The originating task's priority (a {{TaskSignal}} or fixed priority) is also used to determine
     the continuation's priority. If the originating task did not have a priority, then
@@ -206,7 +206,7 @@ A <dfn>task handle</dfn> is a [=struct=] with the following [=struct/items=]:
 
 <div algorithm>
   A [=scheduler task=] |t1| is <dfn for="scheduler task">older than</dfn> [=scheduler task=] |t2| if
-  |t1|'s [=scheduler task/enqueue order=] less than |t2|'s [=scheduler task/enqueue order=].
+  |t1|'s [=scheduler task/enqueue order=] is less than |t2|'s [=scheduler task/enqueue order=].
 </div>
 
 <div algorithm>
